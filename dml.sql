@@ -1,13 +1,6 @@
 -- ============================================================
 --  DML — DATA MANIPULATION LANGUAGE
---  INSERT · SELECT · UPDATE · DELETE
---  PostgreSQL — Base de datos universitaria
 -- ============================================================
-
-
--- ────────────────────────────────────────────────────────────
---  INSERT — poblar tablas con datos iniciales
--- ────────────────────────────────────────────────────────────
 
 -- career
 INSERT INTO career (name, faculty) VALUES
@@ -85,29 +78,6 @@ FROM inscription i
 INNER JOIN course c ON c.course_id = i.course_id
 GROUP BY c.name
 ORDER BY promedio DESC;
-
--- 5. Cursos con promedio mayor a 3 (HAVING)
-SELECT c.name             AS curso,
-       AVG(i.final_grade) AS promedio
-FROM inscription i
-INNER JOIN course c ON c.course_id = i.course_id
-GROUP BY c.name
-HAVING AVG(i.final_grade) > 3;
-
--- 6. Estudiantes con nota >= 4 en alguna materia (subconsulta)
-SELECT name
-FROM student
-WHERE code IN (
-    SELECT code
-    FROM inscription
-    WHERE final_grade >= 4
-);
-
--- 7. Estudiantes sin ninguna inscripción (LEFT JOIN)
-SELECT s.name
-FROM student s
-LEFT JOIN inscription i ON s.code = i.code
-WHERE i.inscription_id IS NULL;
 
 
 -- ────────────────────────────────────────────────────────────
