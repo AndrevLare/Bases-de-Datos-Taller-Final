@@ -1,24 +1,13 @@
 -- ============================================================
 --  DDL — DATA DEFINITION LANGUAGE
---  Creación del esquema de base de datos universitaria
---  PostgreSQL
--- ============================================================
---  Orden de creación: respeta dependencias de claves foráneas
---  career → course → student → teacher → inscription
 -- ============================================================
 
-
--- 1. CAREER
---    Tabla independiente, no tiene claves foráneas.
 CREATE TABLE IF NOT EXISTS career (
     career_id   SERIAL      PRIMARY KEY,
     name        TEXT        NOT NULL,
     faculty     TEXT        NOT NULL
 );
 
-
--- 2. COURSE
---    Depende de: career
 CREATE TABLE IF NOT EXISTS course (
     course_id          SERIAL   PRIMARY KEY,
     name               TEXT     NOT NULL,
@@ -28,9 +17,6 @@ CREATE TABLE IF NOT EXISTS course (
                                 ON DELETE SET NULL
 );
 
-
--- 3. STUDENT
---    Depende de: career
 CREATE TABLE IF NOT EXISTS student (
     code        SERIAL      PRIMARY KEY,
     name        TEXT        NOT NULL,
@@ -41,9 +27,6 @@ CREATE TABLE IF NOT EXISTS student (
                             ON DELETE SET NULL
 );
 
-
--- 4. TEACHER
---    Depende de: course
 CREATE TABLE IF NOT EXISTS teacher (
     teacher_id  SERIAL      PRIMARY KEY,
     name        TEXT        NOT NULL,
@@ -52,10 +35,6 @@ CREATE TABLE IF NOT EXISTS teacher (
                             ON DELETE SET NULL
 );
 
-
--- 5. INSCRIPTION
---    Depende de: course y student
---    CHECK garantiza que la nota esté entre 0 y 5.
 CREATE TABLE IF NOT EXISTS inscription (
     inscription_id  SERIAL   PRIMARY KEY,
     year            INTEGER  NOT NULL,
